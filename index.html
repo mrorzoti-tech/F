@@ -1,105 +1,20 @@
 <!doctype html>
-<html lang="he" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>הפנדל הגדול ⚽</title>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>הפנדל הגדול ⚽</title>
 <style>
-:root{--green:#087b48;--lime:#b8f34a;--ink:#10251c}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#1c704b,#082c20 70%);font-family:Arial,sans-serif;color:white;display:flex;justify-content:center;align-items:center;padding:18px}
-.app{width:min(100%,520px);text-align:center}
-h1{font-size:clamp(30px,8vw,46px);margin:4px 0 6px;text-shadow:0 4px 0 #06351f}
-.sub{color:#d4f6df;margin:0 0 16px;font-size:15px}
-.panel{background:#ffffff12;border:1px solid #ffffff2a;border-radius:24px;padding:14px;box-shadow:0 18px 50px #001b1266;backdrop-filter:blur(8px)}
-.stats{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px}
-.stat{flex:1;background:#061e17aa;border-radius:14px;padding:9px;font-size:13px;color:#c8e9d3}
-.stat b{display:block;color:var(--lime);font-size:22px;margin-top:3px}
-.pitch{position:relative;height:390px;overflow:hidden;border-radius:18px;background:repeating-linear-gradient(0deg,#16864e 0 48px,#137b47 48px 96px);border:4px solid #e8f8e9;touch-action:manipulation}
-.pitch:before{content:"";position:absolute;inset:0;border:2px solid #ffffff88;margin:12px 18px 0;border-bottom:0;pointer-events:none}
-.goal{position:absolute;top:20px;left:8%;width:84%;height:165px;border:8px solid white;border-bottom:0;border-radius:5px 5px 0 0;background:repeating-linear-gradient(90deg,transparent 0 25px,#ffffff55 26px 28px),repeating-linear-gradient(0deg,transparent 0 25px,#ffffff55 26px 28px);box-shadow:0 0 0 2px #133b2b;cursor:crosshair}
-.goal:after{content:"";position:absolute;bottom:0;left:0;right:0;border-bottom:5px solid #fff}
-.keeper{position:absolute;z-index:3;top:103px;left:50%;transform:translateX(-50%);font-size:82px;line-height:1;filter:drop-shadow(0 5px 2px #07331f);transition:transform .48s cubic-bezier(.2,.8,.2,1),left .48s}
-.keeper.dive-left{left:17%;transform:translateX(-50%) rotate(-55deg) scale(1.1)}
-.keeper.dive-right{left:83%;transform:translateX(-50%) rotate(55deg) scale(1.1)}
-.keeper.dive-center{left:50%;transform:translateX(-50%) translateY(12px) scale(1.15)}
-.ball{position:absolute;z-index:5;left:50%;bottom:43px;transform:translateX(-50%);font-size:42px;transition:left .55s ease,bottom .55s ease,transform .55s ease;filter:drop-shadow(0 4px 2px #07331f);pointer-events:none}
-.ball.kick{bottom:245px;font-size:27px}
-.hint{font-size:14px;color:#e4ffe9;margin:12px 0 3px}
-.controls{display:flex;gap:9px;margin-top:13px}
-button{border:0;border-radius:14px;padding:13px 16px;font-weight:800;font-size:15px;cursor:pointer}
-#shoot{flex:1;background:var(--lime);color:#17351f;box-shadow:0 4px 0 #75a82b}
-#reset{background:#ffffff20;color:white;border:1px solid #ffffff44}
-.result{min-height:62px;margin-top:12px;padding:12px;border-radius:15px;background:#061e17aa;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.result.win{color:#d9ff83}.result.lose{color:#ffd1d1}
-.foot{font-size:11px;color:#b9ddc6;margin-top:12px}
-@media(max-height:760px){.pitch{height:340px}.goal{height:145px}.keeper{top:90px}.ball.kick{bottom:210px}}
-</style>
-</head>
-<body>
-<main class="app">
-<h1>⚽ הפנדל הגדול</h1>
-<p class="sub">יש לך בעיטה אחת… תצליח לעבוד על השוער?</p>
-<section class="panel">
-<div class="stats">
-<div class="stat">שערים<b id="goals">0</b></div>
-<div class="stat">הצלות השוער<b id="saves">0</b></div>
-<div class="stat">ניסיונות<b id="shots">0</b></div>
-</div>
-<div class="pitch" id="pitch" aria-label="מגרש כדורגל">
-<div class="goal" id="goal" aria-label="לחץ במקום שבו תרצה לבעוט"></div>
-<div class="keeper" id="keeper">🧤</div>
-<div class="ball" id="ball">⚽</div>
-</div>
-<div class="hint" id="hint">👆 לחץ בתוך השער במקום שאליו תרצה לבעוט</div>
-<div class="controls">
-<button id="shoot">בעט לשער! ⚽</button>
-<button id="reset">איפוס ↻</button>
-</div>
-<div class="result" id="result">בחר נקודה בשער ואז בעט!</div>
-</section>
-<div class="foot">משחק מזל ודיוק קטן — בלי כסף אמיתי 😉</div>
-</main>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#207b50,#082c20 72%);font-family:Arial,sans-serif;color:#fff;display:flex;justify-content:center;align-items:center;padding:14px}.app{width:min(100%,520px);text-align:center}h1{font-size:clamp(30px,8vw,46px);margin:4px 0 6px;text-shadow:0 4px #06351f}.sub{color:#d4f6df;margin:0 0 14px;font-size:15px}.panel{background:#ffffff12;border:1px solid #ffffff2a;border-radius:24px;padding:13px;box-shadow:0 18px 50px #001b1266}.stats{display:flex;gap:7px;margin-bottom:11px}.stat{flex:1;background:#061e17aa;border-radius:13px;padding:8px 4px;font-size:12px;color:#c8e9d3}.stat b{display:block;color:#c5ff55;font-size:21px;margin-top:3px}.pitch{position:relative;height:390px;overflow:hidden;border-radius:18px;background:repeating-linear-gradient(0deg,#16864e 0 48px,#137b47 48px 96px);border:4px solid #e8f8e9;touch-action:none;user-select:none}.pitch:before{content:"";position:absolute;inset:0;border:2px solid #ffffff88;margin:12px 18px 0;pointer-events:none}.goal{position:absolute;top:20px;left:8%;width:84%;height:165px;border:8px solid white;border-bottom:0;border-radius:5px 5px 0 0;background:repeating-linear-gradient(90deg,transparent 0 25px,#ffffff55 26px 28px),repeating-linear-gradient(0deg,transparent 0 25px,#ffffff55 26px 28px)}.goal:after{content:"";position:absolute;bottom:0;left:0;right:0;border-bottom:5px solid #fff}.keeper{position:absolute;z-index:3;top:103px;left:50%;transform:translateX(-50%);font-size:82px;line-height:1;filter:drop-shadow(0 5px 2px #07331f);transition:transform .48s,left .48s}.keeper.dive-left{left:17%;transform:translateX(-50%) rotate(-55deg) scale(1.1)}.keeper.dive-right{left:83%;transform:translateX(-50%) rotate(55deg) scale(1.1)}.keeper.dive-center{left:50%;transform:translateX(-50%) translateY(12px) scale(1.15)}.ball{position:absolute;z-index:5;left:50%;bottom:43px;transform:translateX(-50%);font-size:43px;filter:drop-shadow(0 4px 2px #07331f);pointer-events:none;transition:left .5s,bottom .5s,transform .5s}.ball.kick{font-size:27px}.aim{position:absolute;z-index:4;width:30px;height:30px;border:3px solid #c5ff55;border-radius:50%;box-shadow:0 0 0 5px #c5ff5540,0 0 16px #c5ff55;transform:translate(-50%,-50%);display:none;pointer-events:none}.aim:after{content:"";position:absolute;width:6px;height:6px;background:white;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}.hint{font-size:14px;color:#e4ffe9;margin:11px 0 3px;min-height:20px}.controls{display:flex;gap:9px;margin-top:12px}button{border:0;border-radius:14px;padding:13px 16px;font-weight:800;font-size:15px;cursor:pointer}#shoot{flex:1;background:#c5ff55;color:#17351f;box-shadow:0 4px #75a82b}#reset{background:#ffffff20;color:white;border:1px solid #ffffff44}.result{min-height:62px;margin-top:12px;padding:12px;border-radius:15px;background:#061e17aa;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1.35}.result.win{color:#d9ff83}.result.lose{color:#ffd1d1}.foot{font-size:11px;color:#b9ddc6;margin-top:11px}@media(max-height:760px){.pitch{height:340px}.goal{height:145px}.keeper{top:90px}}
+</style></head><body><main class="app"><h1>⚽ הפנדל הגדול</h1><p class="sub">החלק את האצבע לכיוון שבו תרצה לבעוט!</p><section class="panel">
+<div class="stats"><div class="stat">שערים<b id="goals">0</b></div><div class="stat">הצלות השוער<b id="saves">0</b></div><div class="stat">מטבעות 🪙<b id="coins">0</b></div></div>
+<div class="pitch" id="pitch"><div class="goal"></div><div class="keeper" id="keeper">🧤</div><div class="aim" id="aim"></div><div class="ball" id="ball">⚽</div></div>
+<div class="hint" id="hint">👆 החלק את האצבע מהכדור לכיוון שאליו תרצה לבעוט</div><div class="controls"><button id="shoot">בעט לשער! ⚽</button><button id="reset">איפוס ↻</button></div><div class="result" id="result">הכדור יישאר באמצע עד שתבעט!</div></section><div class="foot">כל גול שווה 10 מטבעות 🪙 · המטבעות נשמרים במכשיר שלך</div></main>
 <script>
-const goal=document.getElementById('goal'), keeper=document.getElementById('keeper'), ball=document.getElementById('ball');
-const hint=document.getElementById('hint'), result=document.getElementById('result');
-let target=null, busy=false, goals=0,saves=0,shots=0;
-function pick(e){
- if(busy)return;
- const r=goal.getBoundingClientRect();
- const x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
- const y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));
- target={x,y};
- ball.style.left=(8+x*84)+'%'; ball.style.bottom=(43+y*120)+'px'; ball.style.transform='translateX(-50%) scale(1.12)';
- hint.textContent=`🎯 כיוונת ל-${x<.34?'פינה שמאלית':x>.66?'פינה ימנית':'מרכז'} ${y<.35?'למעלה':'למטה'}`;
- result.className='result';result.textContent='מוכן? עכשיו לחץ על "בעט לשער!"';
-}
-goal.addEventListener('pointerdown',pick);
-document.getElementById('shoot').addEventListener('click',()=>{
- if(busy)return;
- if(!target){result.textContent='קודם תבחר נקודה בתוך השער 👆';return;}
- busy=true;shots++;
- const dive=Math.random();
- const keeperX=dive<.34?0:dive<.68?1:2;
- keeper.className='keeper '+(keeperX===0?'dive-left':keeperX===1?'dive-right':'dive-center');
- const keeperCenter=keeperX===0?.17:keeperX===1?.83:.5;
- const distance=Math.abs(target.x-keeperCenter);
- const saved=distance<.27 && target.y>.12 && target.y<.88;
- ball.classList.add('kick');
- ball.style.left=(8+target.x*84)+'%';ball.style.bottom='245px';ball.style.transform='translateX(-50%) scale(.8)';
- document.getElementById('shots').textContent=shots;
- setTimeout(()=>{
-  if(saved){saves++;document.getElementById('saves').textContent=saves;result.className='result lose';result.textContent='🧤 השוער עצר את הכדור! נסה שוב!';}
-  else{goals++;document.getElementById('goals').textContent=goals;result.className='result win';result.textContent='גווווול!!! ניצחת! הפרס היה על 100 שקל אבל לקחו אותו😭';}
-  hint.textContent='רוצה לנסות שוב? בחר נקודה חדשה בשער.';
-  busy=false;target=null;
- },600);
-});
-document.getElementById('reset').addEventListener('click',()=>{
- goals=saves=shots=0;['goals','saves','shots'].forEach(id=>document.getElementById(id).textContent='0');
- keeper.className='keeper';ball.className='ball';ball.style.left='50%';ball.style.bottom='43px';ball.style.transform='translateX(-50%)';
- target=null;busy=false;hint.textContent='👆 לחץ בתוך השער במקום שאליו תרצה לבעוט';result.className='result';result.textContent='בחר נקודה בשער ואז בעט!';
-});
-</script>
-</body>
-</html>
+const pitch=document.getElementById('pitch'),keeper=document.getElementById('keeper'),ball=document.getElementById('ball'),aim=document.getElementById('aim'),hint=document.getElementById('hint'),result=document.getElementById('result');
+let target=null,busy=false,goals=0,saves=0,coins=Number(localStorage.getItem('penaltyCoins')||0),start=null;document.getElementById('coins').textContent=coins;
+function sound(f=440,d=.12,type='sine',v=.07){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d);o.onended=()=>c.close()}catch(e){}}
+function point(e){const r=pitch.getBoundingClientRect();return{x:Math.max(.05,Math.min(.95,(e.clientX-r.left)/r.width)),y:Math.max(.08,Math.min(.48,(e.clientY-r.top)/r.height))}}
+pitch.addEventListener('pointerdown',e=>{if(busy)return;start=point(e);pitch.setPointerCapture(e.pointerId)});
+pitch.addEventListener('pointerup',e=>{if(busy||!start)return;const end=point(e),dx=end.x-start.x,dy=end.y-start.y,moved=Math.hypot(dx,dy)>.035;target=moved?{x:Math.max(.04,Math.min(.96,.5+dx*1.5)),y:Math.max(.06,Math.min(.48,.28+dy*1.1))}:end;aim.style.display='block';aim.style.left=target.x*100+'%';aim.style.top=target.y*100+'%';hint.textContent='🎯 כיוון נבחר! הכדור עדיין באמצע — לחץ על בעט לשער';result.className='result';result.textContent='מוכן? תן בעיטה!';sound(620,.07,'triangle',.035);start=null});
+pitch.addEventListener('pointercancel',()=>start=null);
+document.getElementById('shoot').addEventListener('click',()=>{if(busy)return;if(!target){result.textContent='קודם החלק את האצבע לכיוון השער 👆';return}busy=true;const dive=Math.random(),kx=dive<.34?0:dive<.68?1:2;keeper.className='keeper '+(kx===0?'dive-left':kx===1?'dive-right':'dive-center');const center=kx===0?.17:kx===1?.83:.5,saved=Math.abs(target.x-center)<.27&&target.y>.12&&target.y<.88;ball.classList.add('kick');ball.style.left=target.x*100+'%';ball.style.bottom='245px';ball.style.transform='translateX(-50%) scale(.8)';sound(180,.16,'triangle',.07);
+setTimeout(()=>{if(saved){saves++;document.getElementById('saves').textContent=saves;result.className='result lose';result.textContent='🧤 השוער עצר את הכדור! נסה שוב!';sound(115,.32,'sawtooth',.06)}else{goals++;coins+=10;localStorage.setItem('penaltyCoins',String(coins));document.getElementById('goals').textContent=goals;document.getElementById('coins').textContent=coins;result.className='result win';result.textContent='גווווול!!! +10 🪙 מטבעות! הפרס היה על 100 שקל אבל לקחו אותו😭';sound(660,.12);setTimeout(()=>sound(880,.18),130);setTimeout(()=>sound(1100,.22),270)}hint.textContent='החלק שוב את האצבע לכיוון חדש כדי לבעוט שוב.';aim.style.display='none';ball.className='ball';ball.style.left='50%';ball.style.bottom='43px';ball.style.transform='translateX(-50%)';target=null;busy=false},600)});
+document.getElementById('reset').addEventListener('click',()=>{goals=saves=0;['goals','saves'].forEach(id=>document.getElementById(id).textContent='0');keeper.className='keeper';ball.className='ball';ball.style.left='50%';ball.style.bottom='43px';ball.style.transform='translateX(-50%)';aim.style.display='none';target=null;busy=false;hint.textContent='👆 החלק את האצבע מהכדור לכיוון שאליו תרצה לבעוט';result.className='result';result.textContent='הכדור יישאר באמצע עד שתבעט!'});
+</script></body></html>
